@@ -1,0 +1,45 @@
+{% extends 'temp/main_customer.html' %}
+{% block base %}
+      <center>
+<div class="container-xxl py-5">
+            <div class="container">
+                <div class="bg-light rounded" style="width: 100%;">
+                    <div class="row g-0">
+{#                        <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">#}
+                            <div class="h-100 d-flex flex-column justify-content-center p-5">
+
+                                <h2>View Cart</h2>
+                                <div class="container mt-3">
+                                    <div class="table-responsive">
+                                    <table border="1" class="table table-bordered">
+                                    <tr>
+                                        <td><a href="/menu/ordercart/" class="btn btn-success">Order</a>
+
+                                    </tr>
+                                    <tr>
+                                        <th>Item</th>
+                                        <th>Quantity</th>
+                                        <th>Price</th>
+{#                                        <th>Image</th>#}
+                                    </tr>
+                                        {% for i in x %}
+                                        <tr>
+                                            <td>{{ i.menu.item }}</td>
+                                            <td>{{ i.quantity }}</td>
+                                            <td>{{ i.menu.price }}</td>
+                                         <td><a href="/menu/remo/{{ i.cart_id }}" class="btn btn-success">Remove</a> </td>
+                                        </tr>
+
+                                        {% endfor %}
+
+                                       </table>
+</div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+      </center>
+{% endblock %}

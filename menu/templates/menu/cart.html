@@ -1,0 +1,32 @@
+{% extends 'temp/main_customer.html' %}
+{% block base %}
+      <center>
+<div class="container-xxl py-5">
+            <div class="container">
+                <div class="bg-light rounded" style="width: 50%;">
+                    <div class="row g-0">
+{#                        <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">#}
+                            <div class="h-100 d-flex flex-column justify-content-center p-5">
+
+                                <h2>Add to Cart</h2>
+                                <form method="post" enctype="multipart/form-data">
+                                    {% csrf_token %}
+                                    <table>
+                                     <tr>
+                                        <td>Quantity</td>
+                                        <td><input type="text" name="qty" class="form-control" required=""></td>
+                                    </tr>
+                                         <tr>
+                                        <td></td>
+                                        <td><input type="submit" value="Add" class="btn btn-outline-primary" style="width: 55%"></td>
+                                    </tr>
+                                       </table>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </center>
+{% endblock %}

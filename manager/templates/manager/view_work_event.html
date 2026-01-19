@@ -1,0 +1,52 @@
+{% extends 'temp/main_event_staff.html' %}
+{% block base %}
+      <center>
+<div class="container-xxl py-5">
+            <div class="container">
+                <div class="bg-light rounded" style="width: 100%;">
+                    <div class="row g-0">
+{#                        <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">#}
+                            <div class="h-100 d-flex flex-column justify-content-center p-5">
+
+                                <h2>View Work</h2>
+                                <div class="container mt-3">
+                                    <div class="table-responsive">
+                                    <table border="1" class="table table-bordered">
+                                    <tr>
+                                        <th>Customer</th>
+                                        <th>House Name</th>
+                                        <th>Pin Code</th>
+                                        <th>Phone</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Work</th>
+                                        <th>Status</th>
+                                    </tr>
+                                        {% for i in x %}
+                                        <tr>
+                                            <td>{{ i.booking.cust.name }}</td>
+                                            <td>{{ i.booking.cust.house_name }}</td>
+                                            <td>{{ i.booking.cust.pincode }}</td>
+                                            <td>{{ i.booking.cust.phone }}</td>
+                                            <td>{{ i.booking.date }}</td>
+                                            <td>{{ i.booking.time }}</td>
+                                            <td>{{ i.work }}</td>
+                                            <td>{{ i.status }}</td>
+                                            <td><a href="/manager/co/{{ i.work_id }}">Work Completed</a> </td>
+                                            <td><a href="/manager/no/{{ i.work_id }}">Work Not Completed</a> </td>
+{#                                            <td></td>#}
+                                          
+                                        </tr>
+                                        {% endfor %}
+
+                                       </table>
+</div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+      </center>
+{% endblock %}

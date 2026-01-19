@@ -1,0 +1,71 @@
+{% extends 'temp/main_customer.html' %}
+{% block base %}
+      <center>
+<div class="container-xxl py-5">
+            <div class="container">
+                <div class="bg-light rounded" style="width: 50%;">
+                    <div class="row g-0">
+{#                       <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">#}
+                            <div class="h-100 d-flex flex-column justify-content-center p-5">
+
+                                <h2>Add Payment</h2>
+                                <form method="post" enctype="multipart/form-data">
+                                    {% csrf_token %}
+                                    <table>
+                                     <tr>
+                                        <td>Amount</td>
+                                        <td><input readonly value="{{ ord }}" type="text" name="a" class="form-control" required=""></td>
+                                    </tr>
+                                         <tr>
+                                        <td>Payment Method</td>
+                                        <td><input type="radio" name="pm" value="online" checked="">Online
+                                        <input type="radio" name="pm" value="offline">Offline
+                                        </td>
+                                    </tr>
+
+                                        <tr>
+                                            <td></td>
+                                            <td><a href="/static/pp.png"><img src="/static/pp.png/" width="200" height="200"></a> </td>
+                                        </tr>
+                                     <tr>
+{#                                        <td>Cardholder</td>#}
+{#                                        <td><input type="text" name="r" class="form-control" required=""></td>#}
+{#                                    </tr>#}
+{#                                     <tr>#}
+{#                                        <td>Account No</td>#}
+{#                                        <td><input type="text" name="no" class="form-control" required=""></td>#}
+{#                                    </tr>#}
+{#                                     <tr>#}
+{#                                        <td>Cvv</td>#}
+{#                                        <td><input type="text" name="c" class="form-control" required=""></td>#}
+{#                                    </tr>#}
+{#                                    <tr>#}
+{#                                        <td>Report</td>#}
+{#                                        <td><textarea rows="8" class="form-control" required="" name="re"></textarea></td>#}
+{#                                    </tr>#}
+{#                                         <tr>#}
+{#                                        <td>Complaint</td>#}
+{#                                        <td><select name="coo" required="" class="form-control">#}
+{#                                            <option>----Select----</option>#}
+{#                                            {% for i in x %}#}
+{#                                                <option value="{{ i.food_id }}">{{ i.complaint }}</option>#}
+{#                                            {% endfor %}#}
+{#                                        </select> </td>#}
+{#                                   </tr>#}
+                                         <tr>
+                                        <td></td>
+                                        <td><input type="submit" value="Pay" class="btn btn-outline-primary" style="width: 55%"></td>
+                                    </tr>
+
+
+                                       </table>
+                                </form>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </center>
+{% endblock %}

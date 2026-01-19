@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h3>Report</h3>
+<p>{{ sdate }} - {{ edate }}</p>
+<table border="1">
+    <tr style="height: 50px">
+        <th>User name</th>
+        <th>Service Name</th>
+        <th>Technician</th>
+        <th>Date</th>
+        <th>Amount</th>
+    </tr>
+    {% for i in x %}
+    <tr style="height: 30px">
+        <td style="padding: 2px;">{{ i.user.name }}</td>
+        <td style="padding: 2px;">{{ i.assign.service.service }}</td>
+        <td style="padding: 2px;">{{ i.technician.name}}</td>
+        <td style="padding: 2px;">{{ i.assign.service.date }}</td>
+        <td style="padding: 2px;">{{ i.amount }}</td>
+    {% endfor %}
+    <tr style="height: 30px">
+        <td></td>
+        <td></td>
+        <td></td>
+    <td style="padding: 2px;">Total Quantity</td>
+    <td style="padding: 2px;">{{ qty }}</td>
+
+</tr>
+<tr style="height: 30px">
+        <td></td>
+        <td></td>
+        <td></td>
+    <td style="padding: 2px;">Total Amount</td>
+    <td style="padding: 2px;">{{ amt }}</td>
+</tr>
+</table>
+<div style="margin-top: 10px">
+    <p>{{ date }}</p>
+</div>
+
+</body>
+</html>

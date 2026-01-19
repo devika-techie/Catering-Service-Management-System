@@ -1,0 +1,46 @@
+{% extends 'temp/main_event_staff.html' %}
+{% block base %}
+      <center>
+<div class="container-xxl py-5">
+            <div class="container">
+                <div class="bg-light rounded" style="width: 100%;">
+                    <div class="row g-0">
+{#                        <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">#}
+                            <div class="h-100 d-flex flex-column justify-content-center p-5">
+
+                                <h2>Manage Event Booking</h2>
+                                <div class="container mt-3">
+                                    <div class="table-responsive">
+                                    <table border="1" class="table table-bordered">
+                                    <tr>
+                                        <th>Event</th>
+                                        <th>Customer</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Description</th>
+                                        <th>Status</th>
+                                    </tr>
+                                        {% for i in x %}
+                                        <tr>
+                                            <td>{{ i.event.event }}</td>
+                                            <td>{{ i.cust.name }}</td>
+                                            <td>{{ i.date }}</td>
+                                            <td>{{ i.time }}</td>
+                                            <td>{{ i.description }}</td>
+                                        <td>{{ i.status }}</td>
+                                        <td><a href="/event_booking/ap/{{ i.booking_id }}">Work Accepted</a> </td>
+                                          <td><a href="/event_booking/rj/{{ i.booking_id }}">Work Rejected</a> </td>
+                                        </tr>
+                                        {% endfor %}
+
+                                       </table>
+</div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+      </center>
+{% endblock %}

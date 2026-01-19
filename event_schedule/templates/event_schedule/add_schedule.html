@@ -1,0 +1,58 @@
+{% extends 'temp/main_manager.html' %}
+{% block base %}
+      <center>
+<div class="container-xxl py-5">
+            <div class="container">
+                <div class="bg-light rounded" style="width: 50%;">
+                    <div class="row g-0">
+{#                        <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">#}
+                            <div class="h-100 d-flex flex-column justify-content-center p-5">
+
+                                <h2>Add Event Schedule</h2>
+                                <form method="post">
+                                    {% csrf_token %}
+                                    <table>
+                                     <tr>
+                                        <td>Event Name</td>
+                                        <td><input type="text" name="nm" class="form-control" required=""></td>
+                                    </tr>
+
+                                                                             <tr>
+                                        <td>Price</td>
+                                        <td><input type="text" name="pr" class="form-control" required=""></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Description</td>
+                                        <td><textarea rows="8" class="form-control" required="" name="ds"></textarea></td>
+                                    </tr>
+{#                                         <tr>#}
+{#                                        <td>Complaint</td>#}
+{#                                        <td><select name="coo" required="" class="form-control">#}
+{#                                            <option>----Select----</option>#}
+{#                                            {% for i in x %}#}
+{#                                                <option value="{{ i.food_id }}">{{ i.complaint }}</option>#}
+{#                                            {% endfor %}#}
+{#                                        </select> </td>#}
+{#                                    </tr>#}
+                                         <tr>
+                                        <td></td>
+                                        <td><input type="submit" value="Add" class="btn btn-outline-primary" style="width: 55%"></td>
+                                    </tr>
+
+
+                                       </table>
+                                </form>
+                                {% if msg %}
+                                    <script>
+                                    alert(' Event Added Successfully  ')
+                                    </script>
+                                {% endif %}
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </center>
+{% endblock %}

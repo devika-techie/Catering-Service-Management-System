@@ -1,0 +1,44 @@
+{% extends 'temp/main_home.html' %}
+{% block base %}
+      <center>
+<div class="container-xxl py-5">
+            <div class="container">
+                <div class="bg-light rounded" style="width: 50%;">
+                    <div class="row g-0">
+{#                        <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">#}
+                            <div class="h-100 d-flex flex-column justify-content-center p-5">
+
+                                <h2>Login</h2>
+                                <form method="post">
+                                    {% csrf_token %}
+                                    <table>
+                                    <tr>
+                                        <td>Username</td>
+                                        <td><input type="text" name="un" class="form-control" placeholder="Enter Your Username" required=""></td>
+                                    </tr>
+                                         <tr>
+                                        <td>Password</td>
+                                        <td><input type="password" name="ps" class="form-control" placeholder="Enter Your Password" required=""></td>
+                                    </tr>
+                                         <tr>
+                                        <td></td>
+                                        <td><input type="submit" value="LOGIN" class="btn btn-outline-primary" style="width: 55%" onclick="showAlert()"></td>
+                                    </tr>
+
+
+                                       </table>
+                                </form>
+                                <script>
+    function showAlert() {
+        alert("Successfully Login");
+    }
+</script>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </center>
+{% endblock %}

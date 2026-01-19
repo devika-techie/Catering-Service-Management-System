@@ -1,0 +1,55 @@
+{% extends 'temp/main_manager.html' %}
+{% block base %}
+      <center>
+<div class="container-xxl py-5">
+            <div class="container">
+                <div class="bg-light rounded" style="width: 100%;">
+                    <div class="row g-0">
+{#                        <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">#}
+                            <div class="h-100 d-flex flex-column justify-content-center p-5">
+
+                                <h2>View Asset</h2>
+                                <div class="container mt-3">
+                                    <div class="table-responsive">
+                                    <table border="1" class="table table-bordered">
+                                    <tr>
+                                        <th>Asset</th>
+                                        <th>Quantity Available</th>
+                                        <th>Quantity Used</th>
+                                        <th>Date</th>
+                                         <th>Customer</th>
+                                        <th>Address</th>
+                                        <th>Phone</th>
+{#                                        <th>Details</th>#}
+{#                                        <th>Staff Name</th>#}
+{#                                        <th></th>#}
+{#                                        <th></th>#}
+                                    </tr>
+                                        {% for i in x %}
+                                        <tr>
+                                            <td>{{ i.asset }}</td>
+                                             <td>{{ i.quantity_available }}</td>
+                                            <td>{{ i.quantity_used }}</td>
+                                            <td>{{ i.date }}</td>
+                                              <td>{{ i.cust.name }}</td>
+                                            <td>{{ i.cust.house_name }}</td>
+                                            <td>{{ i.cust.phone }}</td>
+{#                                            <td>{{ i.details }}</td>#}
+{#                                            <td>{{ i.cat_staff.name }}</td>#}
+{#                                            <td></td>#}
+{#                                            <td></td>#}
+                                          
+                                        </tr>
+                                        {% endfor %}
+
+                                       </table>
+</div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+      </center>
+{% endblock %}

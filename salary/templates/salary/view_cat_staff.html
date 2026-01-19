@@ -1,0 +1,43 @@
+{% extends 'temp/main_catering_staff.html' %}
+{% block base %}
+      <center>
+<div class="container-xxl py-5">
+            <div class="container">
+                <div class="bg-light rounded" style="width: 100%;">
+                    <div class="row g-0">
+{#                        <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">#}
+                            <div class="h-100 d-flex flex-column justify-content-center p-5">
+
+                                <h2>View Salary</h2>
+                                <div class="container mt-3">
+                                    <div class="table-responsive">
+                                    <table border="1" class="table table-bordered">
+                                    <tr>
+                                        <th>Amount</th>
+{#                                        <th>Month</th>#}
+{#                                        <th>Staff</th>#}
+                                        <th>Date</th>
+{#                                        <th></th>#}
+                                    </tr>
+                                        {% for i in x %}
+                                        <tr>
+                                            <td>{{ i.amount }}</td>
+{#                                            <td>{{ i.month }}</td>#}
+{#                                            <td>{{ i.cat_staff.name }}</td>#}
+                                            <td>{{ i.date }}</td>
+{#                                            <td></td>#}
+                                          
+                                        </tr>
+                                        {% endfor %}
+
+                                       </table>
+</div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+      </center>
+{% endblock %}

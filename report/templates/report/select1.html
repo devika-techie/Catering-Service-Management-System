@@ -1,0 +1,30 @@
+{% extends 'temp/main_admin.html' %}
+{% block base %}
+<form method="post">
+    {% csrf_token %}
+    <table>
+        <tr>
+            <td>Start Date</td>
+            <td><input type="date" required class="form-control" id="date" max="" name="date"></td>
+        </tr>
+        <tr>
+            <td>End Date</td>
+            <td><input type="date" required class="form-control" id="edate" max="" name="edate"></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>
+                <input type="submit"  value="Submit">
+            </td>
+        </tr>
+    </table>
+</form>
+<script>
+  // Get current date
+  var today = new Date().toISOString().split('T')[0];
+
+  // Set minimum date for input field
+  document.getElementById("date").max = today;
+  document.getElementById("edate").max = today;
+</script>
+{% endblock %}

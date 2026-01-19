@@ -1,0 +1,48 @@
+{% extends 'temp/main_manager.html' %}
+{% block base %}
+      <center>
+<div class="container-xxl py-5">
+            <div class="container">
+                <div class="bg-light rounded" style="width: 100%;">
+                    <div class="row g-0">
+{#                        <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">#}
+                            <div class="h-100 d-flex flex-column justify-content-center p-5">
+
+                                <h2>View Complaint</h2>
+                                <div class="container mt-3">
+                                    <div class="table-responsive">
+                                    <table border="1" class="table table-bordered">
+                                    <tr>
+                                        <th>Menu Name</th>
+                                        <th>Complaint</th>
+                                        <th>Reply</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                         <th>Type</th>
+                                        <th>Customer</th>
+                                    </tr>
+                                        {% for i in x %}
+                                        <tr>
+                                            <td>{{ i.order.menu }}</td>
+                                            <td>{{ i.complaint }}</td>
+                                            <td>{{ i.reply }}</td>
+                                            <td>{{ i.date }}</td>
+                                            <td>{{ i.time }}</td>
+                                            <td>{{ i.type }}</td>
+                                            <td>{{ i.cust.name }}</td>
+                                        <td><a href="/complaint/rp_popst/{{ i.complaint_id }}" class="btn btn-primary">Reply</a> </td>
+                                          
+                                        </tr>
+                                        {% endfor %}
+
+                                       </table>
+</div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+      </center>
+{% endblock %}

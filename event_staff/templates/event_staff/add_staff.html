@@ -1,0 +1,73 @@
+{% extends 'temp/main_admin.html' %}
+{% block base %}
+      <center>
+<div class="container-xxl py-5">
+            <div class="container">
+                <div class="bg-light rounded" style="width: 50%;">
+                    <div class="row g-0">
+{#                        <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">#}
+                            <div class="h-100 d-flex flex-column justify-content-center p-5">
+
+                                <h2>Add Event Staff</h2>
+                                <form method="post" enctype="multipart/form-data">
+                                    {% csrf_token %}
+                                    <table>
+                                     <tr>
+                                        <td>Name</td>
+                                        <td><input type="text" name="nm" class="form-control" required=""></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Address</td>
+                                        <td><textarea rows="8" class="form-control" required="" name="ad"></textarea></td>
+                                    </tr>
+                                         <tr>
+                                        <td>Phone</td>
+                                        <td><input type="text" name="ph" pattern="[0-9]{10}" class="form-control" required=""></td>
+                                    </tr>
+                                         <tr>
+                                        <td>Email</td>
+                                        <td><input type="email" name="em" class="form-control" required=""></td>
+                                    </tr>
+                                         <tr>
+                                        <td>ID Proof</td>
+                                        <td><input type="file" name="id" class="form-control" required=""></td>
+                                    </tr>
+                                         <tr>
+                                        <td>Username</td>
+                                        <td><input type="text" name="us" class="form-control" required=""></td>
+                                    </tr>
+                                         <tr>
+                                        <td>Password</td>
+                                        <td><input type="password" name="ps" class="form-control" required=""></td>
+                                    </tr>
+{#                                         <tr>#}
+{#                                        <td>Complaint</td>#}
+{#                                        <td><select name="coo" required="" class="form-control">#}
+{#                                            <option>----Select----</option>#}
+{#                                            {% for i in x %}#}
+{#                                                <option value="{{ i.food_id }}">{{ i.complaint }}</option>#}
+{#                                            {% endfor %}#}
+{#                                        </select> </td>#}
+{#                                    </tr>#}
+                                         <tr>
+                                        <td></td>
+                                        <td><input type="submit" value="Add" class="btn btn-outline-primary" style="width: 55%"></td>
+                                    </tr>
+
+
+                                       </table>
+                                </form>
+                                {% if msg %}
+                                    <script>
+                                    alert(' Event Staff Added Successfully')
+                                    </script>
+                                {% endif %}
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </center>
+{% endblock %}
